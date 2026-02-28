@@ -39,8 +39,13 @@ public partial class ALoadoutSynchronizer : ILoadoutSynchronizer
     /// <summary>
     /// We'll limit backups to 2GB, for now we should never see much more than this
     /// of modified game files. s
+    /// 
+    /// Note: LOL comment says 2GB, this was already bumped to 5. Unchainned   
+    /// Textures Overhaul for Cybperpunk which is ~6.2GB. Probably should come 
+    /// up with a better solution for this in the future, but for now we'll 
+    /// just set it to 10GB to be safe.
     /// </summary>
-    private static Size MaximumBackupSize => Size.GB * 5;
+    private static Size MaximumBackupSize => Size.GB * 10;
     
     private readonly ScopedAsyncLock _lock = new();
     private readonly IFileStore _fileStore;
