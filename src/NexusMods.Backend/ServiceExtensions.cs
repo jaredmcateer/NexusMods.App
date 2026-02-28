@@ -33,6 +33,12 @@ public static class ServiceExtensions
         OSInformation.Shared.SwitchPlatform(
             onWindows: () =>
             {
+                // SupportedOSPlatform doesn't work for lambdas, this is a CA1416 workaround
+                if (OperatingSystem.IsWindows())
+                {
+                    serviceCollection.AddSingleton<GameFinder.RegistryUtils.IRegistry, GameFinder.RegistryUtils.WindowsRegistry>();
+                }
+               
                 serviceCollection.AddSingleton<IGameLocator, SteamLocator>();
                 serviceCollection.AddSingleton<IGameLocator, GOGLocator>();
                 serviceCollection.AddSingleton<IGameLocator, EGSLocator>();
